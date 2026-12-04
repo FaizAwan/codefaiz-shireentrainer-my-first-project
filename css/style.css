@@ -79,6 +79,51 @@ html {
   letter-spacing: 0.04em;
 }
 
+/* Course fees shown on cards (PKR and USD) */
+.course-fee {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+.fee-pkr,
+.fee-usd {
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 0.3rem 0.7rem;
+  border-radius: 0.5rem;
+}
+.fee-pkr {
+  background: #e8f5e9;
+  color: #1b5e20;
+}
+.fee-usd {
+  background: #fff8e1;
+  color: #8d6e00;
+}
+
+/* Fee box on course pages */
+.fee-box {
+  background: #f1f7ff;
+  border: 1px solid #cfe2fb;
+  border-radius: 0.9rem;
+  padding: 1rem;
+}
+.fee-box-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.4rem 0;
+  font-size: 0.95rem;
+}
+.fee-box-row + .fee-box-row {
+  border-top: 1px dashed #b6d2f5;
+}
+.fee-box-row strong {
+  color: #0d47a1;
+  font-size: 1.05rem;
+}
+
 /* Client persuasion quotes */
 .quote-card {
   background: #ffffff;

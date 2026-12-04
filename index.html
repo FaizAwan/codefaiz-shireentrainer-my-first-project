@@ -133,6 +133,10 @@
           <span class="badge">Soft Skills</span>
           <h3>Leadership Skills</h3>
           <p>Develop decision-making, team motivation, delegation and the confidence to lead through change.</p>
+          <div class="course-fee">
+            <span class="fee-pkr">PKR 25,000</span>
+            <span class="fee-usd">$90 USD</span>
+          </div>
           <span class="course-link">View course &rarr;</span>
         </a>
 
@@ -141,6 +145,10 @@
           <span class="badge">Education</span>
           <h3>Teaching Skills</h3>
           <p>Learn lesson planning, classroom management, engaging delivery and effective assessment methods.</p>
+          <div class="course-fee">
+            <span class="fee-pkr">PKR 20,000</span>
+            <span class="fee-usd">$75 USD</span>
+          </div>
           <span class="course-link">View course &rarr;</span>
         </a>
 
@@ -149,6 +157,10 @@
           <span class="badge">Language</span>
           <h3>English Language Skills</h3>
           <p>Improve speaking, listening, reading and writing for academic, professional and everyday use.</p>
+          <div class="course-fee">
+            <span class="fee-pkr">PKR 18,000</span>
+            <span class="fee-usd">$65 USD</span>
+          </div>
           <span class="course-link">View course &rarr;</span>
         </a>
 
@@ -157,6 +169,10 @@
           <span class="badge">Personal Growth</span>
           <h3>Confidence Building</h3>
           <p>Overcome self-doubt, master public speaking and present yourself with clarity and poise.</p>
+          <div class="course-fee">
+            <span class="fee-pkr">PKR 12,000</span>
+            <span class="fee-usd">$45 USD</span>
+          </div>
           <span class="course-link">View course &rarr;</span>
         </a>
 
@@ -165,6 +181,10 @@
           <span class="badge">Counselling</span>
           <h3>Students Counselling</h3>
           <p>Learn to guide students through academic stress, goal setting, motivation and career decisions.</p>
+          <div class="course-fee">
+            <span class="fee-pkr">PKR 15,000</span>
+            <span class="fee-usd">$55 USD</span>
+          </div>
           <span class="course-link">View course &rarr;</span>
         </a>
 
@@ -173,6 +193,10 @@
           <span class="badge">Counselling</span>
           <h3>Parents Counselling Sessions</h3>
           <p>Build stronger parent-child communication, handle family challenges and support your child's growth.</p>
+          <div class="course-fee">
+            <span class="fee-pkr">PKR 8,000 / session</span>
+            <span class="fee-usd">$30 USD / session</span>
+          </div>
           <span class="course-link">View course &rarr;</span>
         </a>
 
@@ -181,6 +205,10 @@
           <span class="badge">Customer Service</span>
           <h3>Communication Skills for Call Center Agents</h3>
           <p>Speak clearly, handle difficult calls with empathy and resolve customer issues professionally.</p>
+          <div class="course-fee">
+            <span class="fee-pkr">PKR 14,000 per person</span>
+            <span class="fee-usd">$50 USD per person</span>
+          </div>
           <span class="course-link">View course &rarr;</span>
         </a>
 
@@ -302,6 +330,19 @@
               <option>Communication Skills for Call Center Agents</option>
             </select>
             <p class="error-msg" data-error-for="course"></p>
+          </div>
+        </div>
+        <div class="grid sm:grid-cols-2 gap-5">
+          <div>
+            <label for="currency" class="block text-sm font-medium mb-1">Fee currency</label>
+            <select id="currency" name="fee_currency" required class="form-input">
+              <option value="PKR">PKR (Pakistani Rupee)</option>
+              <option value="USD">USD (US Dollar)</option>
+            </select>
+          </div>
+          <div>
+            <label for="participants" class="block text-sm font-medium mb-1">Number of participants</label>
+            <input id="participants" name="participants" type="number" min="1" value="1" class="form-input">
           </div>
         </div>
         <div>
