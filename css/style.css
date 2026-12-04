@@ -30,6 +30,13 @@ html {
   color: #475569;
   line-height: 1.6;
 }
+.course-link {
+  display: inline-block;
+  margin-top: 0.75rem;
+  color: #1565c0;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
 .badge {
   display: inline-block;
   background: #e3f2fd;
@@ -100,4 +107,48 @@ html {
   font-size: 0.8rem;
   min-height: 1rem;
   margin-top: 0.25rem;
+}
+
+/* Course detail pages */
+.course-hero {
+  background: linear-gradient(135deg, #1565c0 0%, #0d47a1 60%, #082f6e 100%);
+}
+.course-section-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 1rem;
+}
+.check-list li {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+  margin-bottom: 0.6rem;
+  color: #334155;
+}
+.check-list li::before {
+  content: "\2713";
+  color: #1565c0;
+  font-weight: 700;
+}
+.related-card {
+  background: #f8fbff;
+  border: 1px solid #dbe7f5;
+  border-radius: 0.9rem;
+  padding: 1.1rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  display: block;
+}
+.related-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(21, 101, 192, 0.12);
+}
+.related-card h4 {
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 0.3rem;
+}
+.related-card p {
+  color: #475569;
+  font-size: 0.9rem;
 }
