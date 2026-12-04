@@ -8,15 +8,90 @@
   <link rel="stylesheet" href="../css/style.css">
 </head>
 <body class="bg-slate-50 text-slate-800">
-  <header class="hero text-white">
-    <div class="max-w-4xl mx-auto px-4 py-12 text-center">
-      <h1 class="text-3xl font-bold mb-2">Admin Area</h1>
-      <p class="text-blue-100">Blue Eyes Training Consultant</p>
+
+  <!-- Login screen -->
+  <section id="login-view" class="min-h-screen hero flex items-center justify-center px-4">
+    <div class="bg-white rounded-2xl shadow-2xl p-8 w-full max-w-sm">
+      <h1 class="text-2xl font-bold text-blue-700 mb-1">Admin Login</h1>
+      <p class="text-sm text-slate-500 mb-6">Blue Eyes Training Consultant</p>
+      <form id="login-form" class="space-y-4" novalidate>
+        <div>
+          <label for="username" class="block text-sm font-medium mb-1">Username</label>
+          <input id="username" type="text" class="form-input" autocomplete="username" required>
+        </div>
+        <div>
+          <label for="password" class="block text-sm font-medium mb-1">Password</label>
+          <input id="password" type="password" class="form-input" autocomplete="current-password" required>
+        </div>
+        <p id="login-error" class="hidden text-red-600 text-sm">Incorrect username or password.</p>
+        <button type="submit" class="w-full bg-blue-700 hover:bg-blue-800 text-white font-semibold py-3 rounded-lg transition">Log In</button>
+      </form>
+      <a href="../index.html" class="block text-center text-sm text-blue-700 hover:underline mt-6">&larr; Back to website</a>
     </div>
-  </header>
-  <main class="max-w-3xl mx-auto px-4 py-12 text-center">
-    <p class="text-slate-600 mb-6">Admin tools for managing enquiries and courses are coming soon. Tell CodeFaiz what you need and we will build it.</p>
-    <a href="../index.html" class="text-blue-700 font-semibold hover:underline">&larr; Back to the homepage</a>
-  </main>
+  </section>
+
+  <!-- Dashboard -->
+  <section id="dashboard-view" class="hidden">
+    <header class="hero text-white">
+      <div class="max-w-6xl mx-auto px-4 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div>
+          <h1 class="text-2xl font-bold">Admin Dashboard</h1>
+          <p class="text-blue-100 text-sm">Course enrolments &amp; enquiries</p>
+        </div>
+        <div class="flex gap-3">
+          <a href="../index.html" class="bg-white/10 hover:bg-white/20 px-4 py-2 rounded-lg text-sm font-semibold">View Website</a>
+          <button id="logout-btn" class="bg-white text-blue-700 hover:bg-sky-50 px-4 py-2 rounded-lg text-sm font-semibold">Log Out</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 py-10">
+      <div class="grid sm:grid-cols-3 gap-5 mb-8">
+        <div class="bg-white rounded-xl shadow-sm p-6 text-center">
+          <p class="text-3xl font-extrabold text-blue-700" id="stat-total">0</p>
+          <p class="text-sm text-slate-500">Total enrolments</p>
+        </div>
+        <div class="bg-white rounded-xl shadow-sm p-6 text-center">
+          <p class="text-3xl font-extrabold text-blue-700" id="stat-today">0</p>
+          <p class="text-sm text-slate-500">Received today</p>
+        </div>
+        <div class="bg-white rounded-xl shadow-sm p-6 text-center">
+          <p class="text-3xl font-extrabold text-blue-700" id="stat-courses">0</p>
+          <p class="text-sm text-slate-500">Courses requested</p>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl shadow-sm p-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+          <input id="search" type="search" placeholder="Search by name, email or course..." class="form-input md:max-w-sm">
+          <div class="flex gap-3">
+            <button id="export-btn" class="border border-blue-700 text-blue-700 hover:bg-blue-50 px-4 py-2 rounded-lg text-sm font-semibold">Export CSV</button>
+            <button id="clear-btn" class="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg text-sm font-semibold">Clear All</button>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-left">
+            <thead class="bg-slate-100 text-slate-600 uppercase text-xs">
+              <tr>
+                <th class="px-4 py-3">#</th>
+                <th class="px-4 py-3">Name</th>
+                <th class="px-4 py-3">Email</th>
+                <th class="px-4 py-3">Phone</th>
+                <th class="px-4 py-3">Course</th>
+                <th class="px-4 py-3">Message</th>
+                <th class="px-4 py-3">Date</th>
+                <th class="px-4 py-3">Action</th>
+              </tr>
+            </thead>
+            <tbody id="enquiry-body" class="divide-y divide-slate-200"></tbody>
+          </table>
+          <p id="empty-msg" class="hidden text-center text-slate-500 py-10">No enrolments yet. They will appear here when students submit the form on the website.</p>
+        </div>
+      </div>
+    </main>
+  </section>
+
+  <script src="../js/admin.js"></script>
 </body>
 </html>

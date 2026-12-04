@@ -1,9 +1,9 @@
 // Set the current year in the footer
 document.getElementById('year').textContent = new Date().getFullYear();
 
-// Enquiry form: validate, save to localStorage, show success message
 const form = document.getElementById('enquiry-form');
 const successMsg = document.getElementById('form-success');
+const errorMsg = document.getElementById('form-error');
 
 function showError(field, message) {
   const el = document.querySelector(`[data-error-for="${field}"]`);
@@ -14,14 +14,22 @@ function clearErrors() {
   document.querySelectorAll('.error-msg').forEach(el => (el.textContent = ''));
 }
 
-form.addEventListener('submit', (event) => {
+// Show a success message when FormSubmit redirects back with ?enrolled=1
+if (new URLSearchParams(window.location.search).get('enrolled') === '1') {
+  successMsg.classList.remove('hidden');
+  document.getElementById('contact').scrollIntoView();
+}
+
+form.addEventListener('submit', async (event) => {
   event.preventDefault();
   clearErrors();
   successMsg.classList.add('hidden');
+  errorMsg.classList.add('hidden');
 
   const data = {
     name: form.name.value.trim(),
     email: form.email.value.trim(),
+    phone: form.phone.value.trim(),
     course: form.course.value,
     message: form.message.value.trim(),
   };
@@ -32,11 +40,31 @@ form.addEventListener('submit', (event) => {
   if (!data.course) { showError('course', 'Please choose a course.'); valid = false; }
   if (!valid) return;
 
-  // Save enquiries locally (replace with a fetch() to a PHP/MySQL endpoint later)
+  // Keep a local copy for the admin dashboard
   const enquiries = JSON.parse(localStorage.getItem('enquiries') || '[]');
   enquiries.push({ ...data, submittedAt: new Date().toISOString() });
   localStorage.setItem('enquiries', JSON.stringify(enquiries));
 
-  form.reset();
-  successMsg.classList.remove('hidden');
+  // Send the enrolment by email to aibcshireen@gmail.com using FormSubmit (AJAX, no page reload)
+  const submitBtn = form.querySelector('button[type="submit"]');
+  submitBtn.disabled = true;
+  submitBtn.textContent = 'Sending...';
+
+  try {
+    const response = await fetch(form.action, {
+      method: 'POST',
+      headers: { 'Accept': 'application/json' },
+      body: new FormData(form),
+    });
+    if (!response.ok) throw new Error('Request failed');
+
+    form.reset();
+    successMsg.classList.remove('hidden');
+    successMsg.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  } catch (err) {
+    errorMsg.classList.remove('hidden');
+  } finally {
+    submitBtn.disabled = false;
+    submitBtn.textContent = 'Submit Enrolment';
+  }
 });
